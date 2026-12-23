@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ата-энелер үчүн жолдомо — АКШнын топ-100 университетине кирүү</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=PT+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #14264a;
+    --navy-2: #1d3a6b;
+    --navy-3: #2a4f8f;
+    --gold: #c9a227;
+    --gold-2: #e3c565;
+    --gold-soft: #f5ecd2;
+    --cream: #faf7ef;
+    --cream-2: #f2ecdd;
+    --paper: #fffefb;
+    --ink: #232a3a;
+    --muted: #6e7686;
+    --border: #e6dfcd;
+    --green: #2e7d5b;
+    --green-bg: #eaf5ef;
+    --amber-bg: #fdf6e0;
+    --sidebar-w: 320px;
+    --shadow: 0 10px 40px rgba(20,38,74,.10);
+    --shadow-sm: 0 3px 14px rgba(20,38,74,.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "PT Sans", "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    background: var(--cream);
+    background-image: radial-gradient(rgba(20,38,74,.05) 1px, transparent 1px);
+    background-size: 22px 22px;
+    color: var(--ink);
+    font-size: 16.5px;
+    line-height: 1.7;
+  }
+
+  /* ===== ҮСТҮНКҮ ПАНЕЛЬ ===== */
+  .topbar {
+    position: fixed; top: 0; left: 0; right: 0; height: 60px;
+    background: linear-gradient(90deg, var(--navy), var(--navy-2));
+    color: #fff; z-index: 100;
+    display: flex; align-items: center; gap: 14px;
+    padding: 0 20px;
+    box-shadow: 0 4px 18px rgba(20,38,74,.28);
+    border-bottom: 2px solid var(--gold);
+  }
+  .topbar .burger {
+    background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25);
+    color: #fff; font-size: 18px; border-radius: 8px;
+    cursor: pointer; display: none; padding: 6px 12px;
+  }
+  .topbar .brand { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+  .topbar .brand .mark {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-2), var(--gold));
+    color: var(--navy); font-family: "Playfair Display", Georgia, serif;
+    font-weight: 800; font-size: 18px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; box-shadow: 0 2px 8px rgba(0,0,0,.3);
+  }
+  .topbar .title { font-weight: 700; font-size: 14.5px; letter-spacing: .3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .topbar .title span { color: var(--gold-2); }
+  .topbar .print-btn {
+    background: linear-gradient(135deg, var(--gold-2), var(--gold));
+    color: var(--navy); border: none;
+    font-family: inherit; font-weight: 700; font-size: 13.5px; padding: 9px 18px;
+    border-radius: 22px; cursor: pointer; white-space: nowrap;
+    box-shadow: 0 3px 10px rgba(0,0,0,.25);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .topbar .print-btn:hover { transform: translateY(-1px); box-shadow: 0 5px 14px rgba(0,0,0,.3); }
+  .progress-wrap { position: fixed; top: 60px; left: 0; right: 0; height: 4px; background: rgba(20,38,74,.12); z-index: 99; }
+  .progress-bar { height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-2)); width: 0%; transition: width .4s ease; }
+
+  /* ===== КАЛТАК ===== */
+  .sidebar {
+    position: fixed; top: 60px; left: 0; bottom: 0; width: var(--sidebar-w);
+    background: var(--paper); border-right: 1px solid var(--border);
+    overflow-y: auto; padding: 22px 0 30px 0; z-index: 90;
+  }
+  .sidebar::-webkit-scrollbar { width: 6px; }
+  .sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  .sidebar .sb-head { padding: 0 24px 18px 24px; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
+  .sidebar .sb-head .sb-orn { color: var(--gold); font-size: 14px; letter-spacing: 4px; margin-bottom: 8px; }
+  .sidebar .sb-head .sb-title { font-family: "Playfair Display", Georgia, serif; font-size: 19px; font-weight: 700; color: var(--navy); line-height: 1.3; }
+  .sidebar .sb-head .sb-sub { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+  .sb-list { list-style: none; padding: 0 12px; }
+  .sb-list li { margin: 3px 0; }
+  .sb-list li a {
+    display: flex; gap: 12px; align-items: center;
+    padding: 10px 12px; color: var(--ink); text-decoration: none;
+    font-size: 14px; line-height: 1.4; border-radius: 10px;
+    transition: background .15s ease, transform .15s ease;
+  }
+  .sb-list li a:hover { background: var(--cream-2); transform: translateX(3px); }
+  .sb-list li a.active {
+    background: linear-gradient(90deg, var(--navy), var(--navy-2));
+    color: #fff; font-weight: 700;
+    box-shadow: var(--shadow-sm);
+  }
+  .sb-list .num {
+    font-family: "Playfair Display", Georgia, serif; font-weight: 700;
+    color: var(--gold); font-size: 14px;
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--gold-soft); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .sb-list li a.active .num { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+  .sidebar .sb-foot { padding: 18px 24px 0 24px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--border); margin: 16px 12px 0 12px; line-height: 1.6; }
+
+  /* ===== НЕГИЗГИ БӨЛҮК ===== */
+  main { margin-left: var(--sidebar-w); padding: 92px 28px 70px 28px; }
+  .chapter {
+    display: none; max-width: 840px; margin: 0 auto;
+    background: var(--paper); border-radius: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    padding: 52px 60px 48px 60px;
+    position: relative; overflow: hidden;
+  }
+  .chapter.active { display: block; animation: fadeUp .45s ease; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+  .ch-head { position: relative; margin-bottom: 8px; }
+  .ch-num-bg {
+    position: absolute; top: -38px; right: -10px;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 150px; font-weight: 800; line-height: 1;
+    color: rgba(201,162,39,.10);
+    pointer-events: none; user-select: none;
+  }
+  .ch-kicker {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 700; letter-spacing: 2.5px;
+    color: var(--gold); text-transform: uppercase; margin-bottom: 10px;
+  }
+  .ch-kicker::after { content: ""; width: 42px; height: 2px; background: var(--gold); border-radius: 1px; }
+  .chapter h1 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 32px; font-weight: 700; color: var(--navy);
+    line-height: 1.25; margin-bottom: 14px;
+  }
+  .ch-divider { display: flex; align-items: center; gap: 12px; margin: 0 0 22px 0; }
+  .ch-divider::before, .ch-divider::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--border), transparent); }
+  .ch-divider span { color: var(--gold); font-size: 13px; letter-spacing: 3px; }
+
+  .chapter h2 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 22px; font-weight: 700; color: var(--navy-2);
+    margin: 34px 0 12px 0; padding-bottom: 6px;
+    border-bottom: 2px solid var(--gold-soft);
+    position: relative;
+  }
+  .chapter h2::after { content: ""; position: absolute; left: 0; bottom: -2px; width: 56px; height: 2px; background: var(--gold); }
+  .chapter h3 { font-size: 17px; color: var(--navy); margin: 24px 0 8px 0; }
+  .chapter p { margin: 11px 0; text-align: justify; }
+  .chapter > p:first-of-type::first-letter {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 52px; font-weight: 700; line-height: .85;
+    float: left; padding: 6px 10px 0 0; color: var(--gold);
+  }
+  .chapter ul, .chapter ol { margin: 12px 0 16px 26px; }
+  .chapter li { margin: 7px 0; }
+  .chapter li::marker { color: var(--gold); font-weight: 700; }
+  .chapter strong { color: var(--navy); }
+
+  table { width: 100%; border-collapse: separate; border-spacing: 0; margin: 16px 0 22px 0; font-size: 14.5px; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-sm); border: 1px solid var(--border); }
+  th { background: linear-gradient(90deg, var(--navy), var(--navy-2)); color: #fff; text-align: left; padding: 12px 14px; font-weight: 700; font-size: 13.5px; letter-spacing: .3px; }
+  td { padding: 11px 14px; border-bottom: 1px solid var(--border); vertical-align: top; background: #fff; }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: var(--cream); }
+
+  .note, .tip {
+    padding: 16px 20px 16px 52px; margin: 20px 0; border-radius: 12px;
+    font-size: 15px; position: relative; line-height: 1.65;
+  }
+  .note { background: var(--amber-bg); border: 1px solid #ecd9a0; }
+  .note::before { content: "⚠️"; position: absolute; left: 16px; top: 14px; font-size: 20px; }
+  .tip { background: var(--green-bg); border: 1px solid #bfe0cf; }
+  .tip::before { content: "💡"; position: absolute; left: 16px; top: 14px; font-size: 20px; }
+  .note strong { color: #8a6d00; }
+  .tip strong { color: var(--green); }
+
+  .flow { background: linear-gradient(135deg, #f4f7fd, #eef3fb); border: 1px solid #d3def2; border-radius: 14px; padding: 22px 26px; margin: 20px 0; }
+  .flow .step { font-weight: 700; color: var(--navy); margin: 5px 0; font-size: 15.5px; }
+  .flow .arrow { color: var(--gold); font-weight: 700; margin: 3px 0 3px 10px; font-size: 15px; }
+
+  .faq-item { margin: 16px 0; padding: 18px 22px; background: var(--cream); border-radius: 12px; border: 1px solid var(--border); border-left: 5px solid var(--gold); transition: transform .15s ease, box-shadow .15s ease; }
+  .faq-item:hover { transform: translateX(4px); box-shadow: var(--shadow-sm); }
+  .faq-item .q { font-weight: 700; color: var(--navy); margin-bottom: 6px; font-size: 15.5px; }
+
+  /* ===== МУКАБА ===== */
+  .cover-ch { padding: 0 !important; }
+  .cover-hero {
+    background:
+      radial-gradient(ellipse 600px 300px at 85% -10%, rgba(227,197,101,.35), transparent 60%),
+      radial-gradient(ellipse 500px 400px at 10% 110%, rgba(42,79,143,.6), transparent 60%),
+      linear-gradient(150deg, #0d1d3d 0%, var(--navy) 45%, var(--navy-2) 100%);
+    color: #fff; text-align: center; padding: 84px 48px 70px 48px;
+    position: relative; overflow: hidden;
+  }
+  .cover-hero::before {
+    content: ""; position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,.14) 1px, transparent 1px);
+    background-size: 26px 26px; pointer-events: none;
+  }
+  .cover-hero > * { position: relative; }
+  .cover-hero .badge {
+    display: inline-block;
+    background: rgba(201,162,39,.15); color: var(--gold-2);
+    border: 1px solid var(--gold); font-weight: 700; font-size: 12.5px;
+    letter-spacing: 3px; padding: 8px 22px; border-radius: 24px; margin-bottom: 26px;
+  }
+  .cover-hero .stars { font-size: 22px; letter-spacing: 12px; color: var(--gold-2); margin-bottom: 20px; }
+  .cover-hero h1 {
+    font-family: "Playfair Display", Georgia, serif;
+    color: #fff; font-size: 44px; font-weight: 800; line-height: 1.18; margin-bottom: 18px;
+    text-shadow: 0 4px 24px rgba(0,0,0,.35);
+  }
+  .cover-hero .orn { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 22px auto; max-width: 320px; }
+  .cover-hero .orn::before, .cover-hero .orn::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+  .cover-hero .orn span { color: var(--gold-2); font-size: 15px; }
+  .cover-hero .subtitle { font-size: 17px; opacity: .92; line-height: 1.65; }
+  .cover-hero .year { margin-top: 30px; font-size: 13.5px; opacity: .75; letter-spacing: 1px; }
+  .cover-body { padding: 40px 60px 48px 60px; }
+  .cover-body h2 { font-family: "Playfair Display", Georgia, serif; font-size: 24px; color: var(--navy); margin-bottom: 14px; }
+  .cover-body p { color: var(--ink); }
+  .cover-body .start-btn {
+    display: inline-flex; align-items: center; gap: 10px; margin-top: 26px;
+    background: linear-gradient(135deg, var(--navy-2), var(--navy));
+    color: #fff; font-family: inherit; font-weight: 700; font-size: 16px;
+    padding: 16px 38px; border-radius: 32px; border: none; cursor: pointer;
+    box-shadow: 0 8px 22px rgba(20,38,74,.3);
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .cover-body .start-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(20,38,74,.38); }
+  .cover-body .start-btn .arr { color: var(--gold-2); font-size: 19px; }
+  .cover-body .chips { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 26px; }
+  .cover-body .chip {
+    background: var(--cream); color: var(--navy); font-size: 13px; font-weight: 700;
+    padding: 7px 16px; border-radius: 18px; border: 1px solid var(--border);
+    transition: background .15s ease, transform .15s ease;
+  }
+  .cover-body .chip:hover { background: var(--gold-soft); transform: translateY(-2px); }
+
+  /* ===== НАВИГАЦИЯ ===== */
+  .chapter-nav { max-width: 840px; margin: 26px auto 0 auto; display: flex; justify-content: space-between; gap: 16px; }
+  .chapter-nav button {
+    flex: 1; background: var(--paper); border: 1px solid var(--border); border-radius: 14px;
+    padding: 16px 20px; cursor: pointer; text-align: left; font-family: inherit; font-size: 14px; color: var(--ink);
+    box-shadow: var(--shadow-sm);
+    transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+  }
+  .chapter-nav button:hover:not(:disabled) { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--gold); }
+  .chapter-nav button:disabled { opacity: .35; cursor: default; }
+  .chapter-nav .nav-label { display: block; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; color: var(--gold); text-transform: uppercase; margin-bottom: 4px; }
+  .chapter-nav .nav-title { font-weight: 700; color: var(--navy); font-size: 14.5px; }
+  .chapter-nav button.next { text-align: right; }
+
+  .conclusion-box {
+    background: linear-gradient(135deg, var(--navy), var(--navy-2));
+    color: #fff; border-radius: 14px; padding: 30px 34px; margin-top: 26px;
+    position: relative; overflow: hidden;
+  }
+  .conclusion-box::before { content: "★"; position: absolute; right: 18px; top: -14px; font-size: 110px; color: rgba(227,197,101,.14); }
+  .conclusion-box h2 { color: var(--gold-2); font-family: "Playfair Display", Georgia, serif; font-size: 26px; margin-bottom: 10px; border: none; padding: 0; }
+  .conclusion-box h2::after { display: none; }
+  .footer-note { font-size: 12.5px; color: var(--muted); text-align: center; margin-top: 28px; line-height: 1.6; }
+
+  /* ===== АДАПТИВ ===== */
+  @media (max-width: 900px) {
+    .topbar .burger { display: block; }
+    .sidebar { transform: translateX(-105%); transition: transform .3s ease; box-shadow: 6px 0 30px rgba(0,0,0,.25); }
+    .sidebar.open { transform: none; }
+    main { margin-left: 0; padding: 84px 14px 50px 14px; }
+    .chapter { padding: 34px 24px 36px 24px; border-radius: 12px; }
+    .cover-body { padding: 30px 24px 38px 24px; }
+    .cover-hero { padding: 56px 24px 48px 24px; }
+    .cover-hero h1 { font-size: 31px; }
+    .chapter h1 { font-size: 25px; }
+    .ch-num-bg { font-size: 100px; top: -24px; }
+    .chapter > p:first-of-type::first-letter { font-size: 42px; }
+    .chapter-nav { flex-direction: column; }
+    .overlay { position: fixed; inset: 0; background: rgba(13,29,61,.5); z-index: 80; display: none; }
+    .overlay.show { display: block; }
+  }
+
+  /* ===== БАСЫП ЧЫГАРУУ ===== */
+  @media print {
+    .topbar, .sidebar, .chapter-nav, .progress-wrap, .overlay { display: none !important; }
+    main { margin: 0; padding: 0; }
+    body { background: #fff; }
+    .chapter { display: block !important; box-shadow: none; border: none; border-radius: 0; padding: 24px 0; page-break-before: always; }
+    .chapter:first-child { page-break-before: avoid; }
+    table, .note, .tip, .flow, .faq-item { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ҮСТҮНКҮ ПАНЕЛЬ -->
+<header class="topbar">
+  <button class="burger" id="burger" aria-label="Меню">☰</button>
+  <div class="brand">
+    <div class="mark">Л</div>
+    <div class="title">Ата-энелер үчүн жолдомо <span>·</span> АКШнын топ-100 университетине кирүү</div>
+  </div>
+  <button class="print-btn" onclick="window.print()">🖨 PDF / Басып чыгаруу</button>
+</header>
+<div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+<div class="overlay" id="overlay"></div>
+
+<!-- КАЛТАК -->
+<aside class="sidebar" id="sidebar">
+  <div class="sb-head">
+    <div class="sb-orn">✦ ✦ ✦</div>
+    <div class="sb-title">Ата-энелер үчүн жолдомо</div>
+    <div class="sb-sub">Балаңыздын АКШнын топ-100 университетине кириши · 2026</div>
+  </div>
+  <ul class="sb-list" id="sbList"></ul>
+  <div class="sb-foot">Мектептин ата-энелери үчүн даярдалган маалыматтык китепче. Маалыматтар 2026-жылдын абалына жараша.</div>
+</aside>
+
+<main id="main">
+
+  <!-- ===== МУКАБА ===== -->
+  <section class="chapter cover-ch" id="ch-cover">
+    <div class="cover-hero">
+      <div class="badge">АТА-ЭНЕЛЕР ҮЧҮН ЖОЛДОМО</div>
+      <div class="stars">★ ★ ★</div>
+      <h1>Балаңыздын АКШнын<br>топ-100 университетине кириши</h1>
+      <div class="orn"><span>◆</span></div>
+      <div class="subtitle">SAT · IELTS · TOEFL · Early Action · Regular Decision<br>жана башка бардык маанилүү маалыматтар — жөнөкөй тилде</div>
+      <div class="year">Мектептин ата-энелери үчүн даярдалган маалыматтык китепче · 2026</div>
+    </div>
+    <div class="cover-body">
+      <h2>Бул китепче эмне үчүн керек?</h2>
+      <p>Балаңыз АКШнын алдыңкы университеттеринде окугусу келет. Бул чоң максат — жана ал мүмкүн. Бирок АКШнын университеттерине кирүү Кыргызстандын системасынан таптакыр башкача. Ошондуктан ата-энелер көбүнчө түшүнбөй, баласына кандай жардам берерин билбей калат.</p>
+      <p>Бул китепче ошол үчүн жазылган. Бул жерде SAT, IELTS, TOEFL, Early Action, Regular Decision сыяктуу бардык негизги түшүнүктөр жөнөкөй тилде түшүндүрүлгөн.</p>
+      <div class="chips">
+        <span class="chip">SAT / ACT</span>
+        <span class="chip">IELTS / TOEFL</span>
+        <span class="chip">Early Action</span>
+        <span class="chip">Regular Decision</span>
+        <span class="chip">Common App</span>
+        <span class="chip">Стипендиялар</span>
+        <span class="chip">Виза (F-1)</span>
+        <span class="chip">Глоссарий</span>
+      </div>
+      <button class="start-btn" onclick="showChapter(1)">Китепчени окууну баштоо <span class="arr">→</span></button>
+    </div>
+  </section>
+
+  <!-- ===== 1. КИРИШҮҮ ===== -->
+  <section class="chapter" id="ch-1">
+    <div class="ch-head"><div class="ch-num-bg">1</div>
+      <div class="ch-kicker">1-бөлүк</div>
+      <h1>Киришүү</h1>
+      <div class="ch-divider"><span>◆ ◆ ◆</span></div>
+    </div>
+    <p>Урматтуу ата-эне!</p>
+    <p>Балаңыз АКШнын алдыңкы университеттеринде окугусу келет. Бул чоң максат — жана ал мүмкүн. Бирок АКШнын университеттерине кирүү Кыргызстандын системасынан таптакыр башкача. Ошондуктан ата-энелер көбүнчө түшүнбөй, баласына кандай жардам берерин билбей калат.</p>
+    <p>Бул китепче ошол үчүн жазылган. Бул жерде SAT, IELTS, TOEFL, Early Action, Regular Decision сыяктуу бардык негизги түшүнүктөр жөнөкөй тилде түшүндүрүлгөн. Китепчени окуп чыккандан кийин сиз:</p>
+    <ul>
+      <li>балаңыздын алдында турган кадамдарды толук билесиз;</li>
+      <li>кайсы сынактарга, качан даярдануу керегин түшүнөсүз;</li>
+      <li>канча каражат керегин болжолдой билесиз;</li>
+      <li>балаңызга кандай жардам бере аларыңызды билесиз.</li>
+    </ul>
+    <div class="note"><strong>Эң негизгиси:</strong> АКШнын университеттерине кирүү бир сынак менен эмес, бир нече жылдык даярдык менен болот. Бул китепче сизге ошол жолдун картасы болот.</div>
+  </section>
+
+  <!-- ===== 2. СИСТЕМА ===== -->
+  <section class="chapter" id="ch-2">
+    <div class="ch-head"><div class="ch-num-bg">2</div>
+      <div class="ch-kicker">2-бөлүк</div>
+      <h1>АКШнын университеттеринин системасы</h1>
+      <div class="ch-divider"><span>◆ ◆ ◆</span></div>
+    </div>
+
+    <h2>2.1. Университеттердин түрлөрү</h2>
+    <table>
+      <tr><th>Түрү</th><th>Түшүндүрмөсү</th></tr>
+      <tr><td><strong>Public (мамлекеттик)</strong></td><td>Мамлекеттик университеттер. Окуу акысы арзан, бирок чет элдик студенттерге кымбатыраак. Мисалы: University of Michigan, UCLA</td></tr>
+      <tr><td><strong>Private (жеке)</strong></td><td>Жеке университеттер. Окуу акысы кымбат, бирок стипендия жана финансылык жардам көп. Мисалы: Harvard, Stanford, MIT, Yale</td></tr>
+      <tr><td><strong>Liberal Arts College</strong></td><td>Кичинекей колледждер, негизинен гуманитардык билимге басым жасайт. Мисалы: Amherst, Williams, Pomona</td></tr>
+      <tr><td><strong>Community College</strong></td><td>Эки жылдык колледждер. Арзан, бирок топ университетке түз жол эмес</td></tr>
+    </table>
+
+    <h2>2.2. «Топ-100» деген эмне?</h2>
+    <p>«Топ-100» — бул дүйнөдөгү же АКШдагы эң жакшы 100 университеттин тизмеси. Рейтингдерди US News, QS, Times Higher Education сыяктуу уюмдар чыгарып турат.</p>
+    <div class="note"><strong>Маанилүү:</strong> Топ-100 университетке кирүү абдан кыйын. Мисалы, Harvard, Stanford, MITге арыз бергендердин болгону 4–5% гана кабыл алынат. Бирок бул «болбойт» дегендик эмес — бул жакшы даярдык жана туура стратегия керек дегендик.</div>
+
+    <h2>2.3. АКШнын системасы Кыргызстандан кандай айырмаланат?</h2>
+    <table>
+      <tr><th>Кыргызстан</th><th>АКШ</th></tr>
+      <tr><td>Бир сынак (ЖРТ) менен кирет</td><td>Бир нече фактор: баалар, SAT, эссе, сунуш кат, иш-чаралар</td></tr>
+      <tr><td>Мамлекеттик бюджеттик орун бар</td><td>Стипендия жана финансылык жардам аркылуу</td></tr>
+      <tr><td>Окуу акысы арзан</td><td>Окуу акысы кымбат ($60,000–85,000/жыл), бирок жардам менен азайтылат</td></tr>
+      <tr><td>Бир университетке арыз берет</td><td>Бир учурда 10–20 университетке арыз берсе болот</td></tr>
+    </table>
+  </section>
+
+  <!-- ===== 3. СХЕМА ===== -->
+  <section class="chapter" id="ch-3">
+    <div class="ch-head"><div class="ch-num-bg">3</div>
+      <div class="ch-kicker">3-бөлүк</div>
+      <h1>Арыз берүүнүн жалпы схемасы</h1>
+      <div class="ch-divider"><span>◆ ◆ ◆</span></div>
+    </div>
+    <p>АКШнын университетине кирүү процесси 6 негизги кадамдан турат:</p>
+    <div class="flow">
+      <div class="step">1. СЫНАКТАР — SAT / ACT + IELTS / TOEFL</div>
+      <div class="arrow">↓</div>
+      <div class="step">2. АРЫЗ — Common App платформасы аркылуу</div>
+      <div class="arrow">↓</div>
+      <div class="step">3. ЭССЕЛЕР — Personal statement + кошумча эсселер</div>
+      <div class="arrow">↓</div>
+      <div class="step">4. СУНУШ КАТТАР — Мугалимдерден жана кеңешчиден</div>
+      <div class="arrow">↓</div>
+      <div class="step">5. БААЛАР — Транскрипт (GPA)</div>
+      <div class="arrow">↓</div>
+      <div class="step">6. ФИНАНСЫ — Финансылык жардам (CSS Profile)</div>
+    </div>
+
+    <h2>Убакыт сызыгы (11-класс)</h2>
+    <table>
+      <tr><th>Убакыт</th><th>Эмне болот</th></tr>
+      <tr><td>Сентябрь–октябрь</td><td>Арызды даярдоо, эсселерди жазуу</td></tr>
+      <tr><td>1-ноябрь</td><td>Early Action / Early Decision мөөнөтү</td></tr>
+      <tr><td>1-январь</td><td>Regular Decision мөөнөтү</td></tr>
+      <tr><td>Март–апрель</td><td>Университеттерден жооп келет</td></tr>
+      <tr><td>1-май</td><td>Кайсы университетке барарыңызды тандоо</td></tr>
+      <tr><td>Май–июнь</td><td>Виза (F-1) алуу</td></tr>
+      <tr><td>Август</td><td>АКШга жол тартуу</td></tr>
+    </table>
+  </section>
+
+  <!-- ===== 4. SAT / ACT ===== -->
+  <section class="chapter" id="ch-4">
+    <div class="ch-head"><div class="ch-num-bg">4</div>
+      <div class="ch-kicker">4-бөлүк</div>
+      <h1>SAT жана ACT — негизги сынактар</h1>
+      <div class="ch-divider"><span>◆ ◆ ◆</span></div>
+    </div>
+
+    <h2>4.1. SAT деген эмне?</h2>
+    <p><strong>SAT</strong> — АКШнын университеттерине кирүүдө тапшырылуучу негизги стандартташтырылган сынак. Аны <strong>College Board</strong> уюму өткөрөт.</p>
+    <table>
+      <tr><th>Бөлүк</th><th>Мазмуну</th><th>Убакыт</th></tr>
+      <tr><td>Reading &amp; Writing</td><td>Англис тили: тексттерди окуу жана жазуу</td><td>~64 мүнөт</td></tr>
+      <tr><td>Math</td><td>Математика</td><td>~70 мүнөт</td></tr>
+    </table>
+    <ul>
+      <li><strong>Жалпы балл:</strong> 400–1600</li>
+      <li><strong>Формат:</strong> 2024-жылдан баштап толугу менен электрондук (Digital SAT)</li>
+      <li><strong>Жылына:</strong> 7 жолу тапшыруу мүмкүнчүлүгү бар</li>
+      <li><strong>Баасы:</strong> болжол менен $60–70</li>
+      <li><strong>Жыйынтык:</strong> 2–3 жумада чыгат</li>
+    </ul>
+
+    <h2>4.2. Кандай балл керек?</h2>
+    <table>
+      <tr><th>Университет деңгээли</th><th>SAT баллы</th></tr>
+      <tr><td>Орточо АКШ университети</td><td>1000–1200</td></tr>
+      <tr><td>Жакшы университет (топ-50)</td><td>1300–1450</td></tr>
+      <tr><td>Топ-20 университет</td><td>1450–1550</td></tr>
+      <tr><td>Топ-10 (Harvard, Stanford, MIT)</td><td>1500–1580</td></tr>
+    </table>
+    <div class="note"><strong>Маанилүү:</strong> SAT — бул жалгыз фактор эмес. Университеттер бааларды, эссени, сунуш каттарды жана баланын иш-чараларын да карашат. Бирок жакшы SAT баллы — чоң артыкчылык.</div>
+
+    <h2>4.3. ACT деген эмне?</h2>
+    <p><strong>ACT</strong> — SATга окшош дагы бир сынак:</p>
+    <ul>
+      <li>Балл: 1–36</li>
+      <li>Бөлүктөр: Англис тили, Окуу, Математика, Илим (Science)</li>
+      <li>Топ университеттерге ACT боюнча 32–36 балл керек</li>
+    </ul>
+    <p>Көпчүлүк студенттер SATны тандайт, бирок кайсынысы балаңызга жеңил болсо, ошону тапшырса болот. Университеттер экөөнү тең кабыл алат.</p>
+
+    <h2>4.4. Test-optional деген эмне?</h2>
+    <p>Азыр көптөгөн университеттер SAT/ACTны <strong>милдеттүү эмес</strong> кылып коюшкан (test-optional). Бирок топ университеттерде жакшы балл берүү дагы эле артыкчылык. Ошондуктан SATга даярданууну сунуштайбыз.</p>
+  </section>
+
+  <!-- ===== 5. IELTS / TOEFL ===== -->
+  <section class="chapter" id="ch-5">
+    <div class="ch-head"><div class="ch-num-bg">5</div>
+      <div class="ch-kicker">5-бөлүк</div>
+      <h1>IELTS жана TOEFL — англис тилинин сынактары</h1>
+      <div class="ch-divider"><span>◆ ◆ ◆</span></div>
+    </div>
+    <p>АКШнын университеттери чет элдик студенттерден англис тилин билгенин тастыктаган сертификатты талап кылат. Эки негизги сынак бар:</p>
+
+    <h2>5.1. IELTS</h2>
+    <p><strong>IELTS</strong> — дүйнөдө эң кеңири таралган англис тили сынагы.</p>
+    <table>
+      <tr><th>Бөлүк</th><th>Мазмуну</th></tr>
+      <tr><td>Listening</td><td>Угуу</td></tr>
+      <tr><td>Reading</td><td>Окуу</td></tr>
+      <tr><td>Writing</td><td>Жазуу</td></tr>
+      <tr><td>Speaking</td><td>Сүйлөө</td></tr>
+    </table>
+    <ul>
+      <li><strong>Балл:</strong> 0–9</li>
+      <li><strong>Топ университеттерге керек:</strong> 6.5–7.5</li>
+      <li><strong>Баасы:</strong> болжол менен $200–250</li>
+      <li><strong>Кыргызстанда:</strong> British Council жана IDP уюмдары өткөрөт</li>
+    </ul>
+
+    <h2>5.2. TOEFL</h2>
+    <p><strong>TOEFL</strong> — АКШнын университеттеринде эң кеңири кабыл алынган сынак. Аны <strong>ETS</strong> уюму өткөрөт.</p>
+    <ul>
+      <li><strong>Формат:</strong> TOEFL iBT (интернет аркылуу)</li>
+      <li><strong>Бөлүктөр:</strong> Reading, Listening, Speaking, Writing</li>
+      <li><strong>Жаңы шкала (2026-жылдан):</strong> 1–6 балл (мурунку 0–120 шкаласынын ордуна)</li>
+      <li><strong>Топ университеттерге керек:</strong> жаңы шкала боюнча 5–5.5 (эски шкала боюнча 100–110)</li>
+      <li><strong>Баасы:</strong> болжол менен $200</li>
+    </ul>
+    <div class="note"><strong>Эскертме:</strong> 2026–2028-жылдар аралыгында TOEFL сертификатында эки шкала тең көрсөтүлөт — жаңы 1–6 жана эски 0–120. Университеттер азырынча эски шкала менен да кабыл алып жатат.</div>
+
+    <h2>5.3. IELTS же TOEFL — кайсыны тандоо керек?</h2>
+    <table>
+      <tr><th></th><th>IELTS</th><th>TOEFL</th></tr>
+      <tr><td>Сүйлөө бөлүгү</td><td>Мугалим менен жеке сүйлөшүү</td><td>Компьютерге сүйлөп жооп берүү</td></tr>
+      <tr><td>Жазуу</td><td>Кагазга же компьютерге</td><td>Компьютерге</td></tr>
+      <tr><td>Кабыл алуу</td><td>Дүйнө жүзү боюнча кеңири</td><td>АКШда кеңири</td></tr>
+    </table>
+    <div class="tip"><strong>Кеңеш:</strong> Эгер балаңыз компьютерде иштегенди жакшы билсе — TOEFL, эгер мугалим менен сүйлөшкөндү жактырса — IELTS. Экөөнү тең кабыл алган университеттер көп.</div>
+  </section>
+
+  <!-- ===== 6. МӨӨНӨТТӨР ===== -->
+  <section class="chapter" id="ch-6">
+    <div class="ch-head"><div class="ch-num-bg">6</div>
+      <div class="ch-kicker">6-бөлүк</div>
+      <h1>Арыз берүү мөөнөттөрү: Early жана Regular</h1>
+      <div class="ch-divider"><span>◆ ◆ ◆</span></div>
+    </div>
+    <p>АКШнын университеттерине арыз берүүнүн 4 негизги мөөнөтү бар:</p>
+
+    <h2>6.1. Early Action (EA) — «Эрте аракет»</h2>
+    <ul>
+      <li><strong>Мөөнөт:</strong> 1-ноябрь</li>
+      <li><strong>Милдеттенме жок</strong> — кирсең да, башка университетти тандасаң болот</li>
+      <li>Бир нече университетке EA менен тапшырса болот</li>
+      <li><strong>Артыкчылыгы:</strong> Эрте жооп (декабрь–январь), стипендия алуу мүмкүнчүлүгү жогору</li>
+    </ul>
+
+    <h2>6.2. Early Decision (ED) — «Эрте чечим»</h2>
+    <ul>
+      <li><strong>Мөөнөт:</strong> 1-ноябрь</li>
+      <li><strong>Милдеттенме бар</strong> — кирсең, сөзсүз ошол университетке барышың керек</li>
+      <li>Бир гана университетке ED менен тапшырса болот</li>
+      <li><strong>Артыкчылыгы:</strong> Кирүү мүмкүнчүлүгү жогору (кээде 2–3 эсе)</li>
+    </ul>
+    <div class="note"><strong>Эскертме:</strong> Финансылык жардамга муктаж болсоңуз, EDге тапшырбаңыз — анткени башка университеттер менен салыштыра албайсыз.</div>
+
+    <h2>6.3. Regular Decision (RD) — «Кадимки чечим»</h2>
+    <ul>
+      <li><strong>Мөөнөт:</strong> 1-январь (кээде 15-январь)</li>
+      <li><strong>Милдеттенме жок</strong></li>
+      <li>Эң кеңири таралган мөөнөт</li>
+      <li>Жооп: март–апрель</li>
+    </ul>
+
+    <h2>6.4. Rolling Admission — «Токтобогон кабыл алуу»</h2>
+    <ul>
+      <li>Арызды каалаган убакта берсе болот</li>
+      <li>Орун бар болсо, кабыл алат</li>
+      <li>Көбүнчө мамлекеттик университеттерде кездешет</li>
+    </ul>
+
+    <h2>6.5. Кайсы мөөнөттү тандоо керек?</h2>
+    <table>
+      <tr><th>Жагдай</th><th>Сунуш</th></tr>
+      <tr><td>Бала күчтүү, SAT жакшы</td><td>EA + RD (экөөнү тең колдонуу)</td></tr>
+      <tr><td>Бир университетти абдан каалайт</td><td>ED (бирок финансылык жардам керек болбосо)</td></tr>
+      <tr><td>SATны кеч тапшырат</td><td>RD</td></tr>
+      <tr><td>Финансылык жардам абдан керек</td><td>RD (салыштыруу үчүн)</td></tr>
+    </table>
+    <div class="tip"><strong>Эң жакшы стратегия:</strong> EAга бир нече университетке тапшырып, жыйынтыгын көрүп, андан кийин RDга дагы тапшыруу.</div>
+  </section>
+
+  <!-- ===== 7. COMMON APP ===== -->
+  <section class="chapter" id="ch-7">
+    <div class="ch-head"><div class="ch-num-bg">7</div>
+      <div class="ch-kicker">7-бөлүк</div>
+      <h1>Common App жана эсселер</h1>
+      <div class="ch-divider"><span>◆ ◆ ◆</span></div>
+    </div>
+
+    <h2>7.1. Common App деген эмне?</h2>
+    <p><strong>Common App</strong> — АКШнын 1000ден ашык университетине бир платформадан арыз берүү системасы. Бир жолу маалыматтарды толтуруп, бир нече университетке жиберсе болот.</p>
+
+    <h2>7.2. Эссе (Essay) деген эмне?</h2>
+    <p>Эссе — бул баланын өзү жазган текст. Университеттер эссе аркылуу баланын мүнөзүн, максатын жана жөндөмүн баалайт.</p>
+    <p><strong>Эки түрү бар:</strong></p>
+    <ol>
+      <li><strong>Personal Statement (Жеке баян)</strong> — 650 сөздөн ашпаган текст. Баланын өзү, кызыкчылыктары, максаттары жөнүндө.</li>
+      <li><strong>Supplemental Essays (Кошумча эсселер)</strong> — ар бир университет өзүнүн суроолорун берет. Мисалы: «Эмне үчүн биздин университет?»</li>
+    </ol>
+    <div class="note"><strong>Маанилүү:</strong> Эссени бала өзү жазышы керек. Ата-эне же мугалим жардам бере алат, бирок текст баланын өз ою болушу керек. Университеттер жасалма эссени дароо байкайт.</div>
+
+    <h2>7.3. Сунуш каттар (Recommendation Letters)</h2>
+    <p>Университеттер бала жөнүндө башка адамдардын пикирин сурайт:</p>
+    <ul>
+      <li><strong>2 мугалимден</strong> — окуу жөндөмү жөнүндө</li>
+      <li><strong>Мектеп кеңешчисинен (counselor)</strong> — жалпы мүнөзү жөнүндө</li>
+    </ul>
+    <p>Сунуш каттарды мугалимдер Common App аркылуу өзү жиберет.</p>
+
+    <h2>7.4. Баалар жана транскрипт</h2>
+    <ul>
+      <li><strong>Транскрипт</strong> — баланын бардык бааларынын расмий тизмеси</li>
+      <li><strong>GPA</strong> — баалардын орточо баллы (4.0 шкаласы боюнча)</li>
+      <li>Кыргызстандын аттестаты жана баалар АКШ системасына которулат</li>
+    </ul>
+    <p>Университеттер баалардын <strong>динамикасын</strong> да карайт — акыркы жылдары баалар өсүп жатса, бул жакшы белги.</p>
+  </section>
+
+  <!-- ===== 8. ФИНАНСЫ ===== -->
+  <section class="chapter" id="ch-8">
+    <div class="ch-head"><div class="ch-num-bg">8</div>
+      <div class="ch-kicker">8-бөлүк</div>
+      <h1>Финансылык жардам жана стипендиялар</h1>
+      <div class="ch-divider"><span>◆ ◆ ◆</span></div>
+    </div>
+    <p>Бул бөлүк эң маанилүүсү — көптөгөн ата-энелер «акчабыз жок, демек балам бара албайт» деп ойлойт. Бул туура эмес.</p>
+
+    <h2>8.1. Финансылык жардам (Financial Aid) деген эмне?</h2>
+    <p>АКШнын университеттери <strong>муктаж студенттерге</strong> окуу акысын төлөп берүүгө жардам берет:</p>
+    <table>
+      <tr><th>Түрү</th><th>Түшүндүрмөсү</th></tr>
+      <tr><td><strong>Grant (кайтарылбайт)</strong></td><td>Университет акчаны бекер берет, кайтаруунун кажети жок</td></tr>
+      <tr><td><strong>Scholarship (стипендия)</strong></td><td>Жөндөмү же муктаждыгы үчүн берилген акча</td></tr>
+      <tr><td><strong>Work-Study</strong></td><td>Студент университетте иштеп акча табат</td></tr>
+      <tr><td><strong>Loan (кредит)</strong></td><td>Кайтарылуучу акча (чет элдиктерге сейрек берилет)</td></tr>
+    </table>
+
+    <h2>8.2. CSS Profile деген эмне?</h2>
+    <p><strong>CSS Profile</strong> — финансылык жардам суроо үчүн толтурулуучу анкета. Ата-эненин кирешеси, мүлкү, үй-бүлө курамы жөнүндө маалымат берилет. Университет ошол негизде канча жардам берерин чечет.</p>
+
+    <h2>8.3. Need-blind деген эмне?</h2>
+    <p>Кээ бир университеттер <strong>need-blind</strong> саясатын колдонот — баланы финансылык абалына карабастан кабыл алат, анан муктаждыгына жараша жардам берет.</p>
+    <p>Need-blind университеттер (эл аралык студенттер үчүн): Harvard, Yale, Princeton, MIT, Amherst College, Minot State University.</p>
+    <p>Бул университеттерге кирүү абдан кыйын, бирок кирсеңиз — финансылык жардам толук берилет.</p>
+
+    <h2>8.4. Канча акча керек?</h2>
+    <table>
+      <tr><th>Чыгым</th><th>Болжолдуу сумма</th></tr>
+      <tr><td>Окуу акысы (жылына)</td><td>$60,000–85,000</td></tr>
+      <tr><td>Жатакана + тамак (жылына)</td><td>$15,000–20,000</td></tr>
+      <tr><td>Арыз акысы (бир университет)</td><td>$50–100</td></tr>
+      <tr><td>SAT</td><td>$60–70</td></tr>
+      <tr><td>IELTS / TOEFL</td><td>$200–250</td></tr>
+      <tr><td>Виза + SEVIS</td><td>$535</td></tr>
+    </table>
+    <div class="tip"><strong>Бирок:</strong> Финансылык жардам менен чыгымдар $5,000–15,000га чейин азайтылышы мүмкүн. Ошондуктан финансылык абал — тоскоолдук эмес, туура арыз берүү керек.</div>
+  </section>
+
+  <!-- ===== 9. ВИЗА ===== -->
+  <section class="chapter" id="ch-9">
+    <div class="ch-head"><div class="ch-num-bg">9</div>
+      <div class="ch-kicker">9-бөлүк</div>
+      <h1>Виза (F-1) жана АКШга баруу</h1>
+      <div class="ch-divider"><span>◆ ◆ ◆</span></div>
+    </div>
+    <p>Университетке киргенден кийин студенттик виза алуу керек.</p>
+
+    <h2>9.1. Кадамдар</h2>
+    <ol>
+      <li><strong>I-20 формасы</strong> — университет студентке жиберет. Бул форма виза алуу үчүн негизги документ.</li>
+      <li><strong>SEVIS акысы</strong> — $350 төлөнөт.</li>
+      <li><strong>DS-160 анкетасы</strong> — онлайн толтурулат.</li>
+      <li><strong>Виза акысы</strong> — $185 төлөнөт.</li>
+      <li><strong>Собеседование</strong> — Бишкектеги АКШ элчилигинде өтөт. Баланын англис тили, максаты жана университет жөнүндө суроолор берилет.</li>
+    </ol>
+
+    <h2>9.2. Собеседованиеге даярдык</h2>
+    <p>Элчиликтеги кызматкер төмөнкүлөрдү билгиси келет:</p>
+    <ul>
+      <li>Эмне үчүн бул университет?</li>
+      <li>Эмне үчүн АКШ?</li>
+      <li>Окугандан кийин эмне кылат?</li>
+      <li>Ата-энеси колдойбу?</li>
+    </ul>
+    <div class="note"><strong>Маанилүү:</strong> Виза собеседованиеси — бул сынак эмес, жөнөкөй сүйлөшүү. Бала өзүн ишенимдүү алып жүрсө, виза берилет.</div>
+  </section>
+
+  <!-- ===== 10. ПЛАН ===== -->
+  <section class="chapter" id="ch-10">
+    <div class="ch-head"><div class="ch-num-bg">10</div>
+      <div class="ch-kicker">10-бөлүк</div>
+      <h1>9–11-класс үчүн жылдык план</h1>
+      <div class="ch-divider"><span>◆ ◆ ◆</span></div>
+    </div>
+
+    <h2>9-класс</h2>
+    <ul>
+      <li>Англис тилин күчөтүү (күн сайын практика)</li>
+      <li>SATга даярданууну баштоо</li>
+      <li>Иш-чараларга катышуу (спорт, волонтерлик, клубдар)</li>
+      <li>Университеттерди изилдөө</li>
+    </ul>
+
+    <h2>10-класс</h2>
+    <ul>
+      <li>SAT тапшыруу (биринчи жолу)</li>
+      <li>IELTS же TOEFL тапшыруу</li>
+      <li>Иш-чараларды улантуу</li>
+      <li>15–20 университеттин тизмесин түзүү</li>
+    </ul>
+
+    <h2>11-класс (күз)</h2>
+    <table>
+      <tr><th>Убакыт</th><th>Эмне кылуу керек</th></tr>
+      <tr><td>Сентябрь</td><td>Эсселерди жазуу, сунуш каттарды суроо</td></tr>
+      <tr><td>1-ноябрь</td><td>EA/ED мөөнөтү</td></tr>
+      <tr><td>1-январь</td><td>RD мөөнөтү</td></tr>
+      <tr><td>Март–апрель</td><td>Жоопторду алуу, тандоо</td></tr>
+      <tr><td>Май–июнь</td><td>Виза</td></tr>
+      <tr><td>Август</td><td>АКШга жол тартуу</td></tr>
+    </table>
+  </section>
+
+  <!-- ===== 11. каталар ===== -->
+  <section class="chapter" id="ch-11">
+    <div class="ch-head"><div class="ch-num-bg">11</div>
+      <div class="ch-kicker">11-бөлүк</div>
+      <h1>Көп кездешкен каталар</h1>
+      <div class="ch-divider"><span>◆ ◆ ◆</span></div>
+    </div>
+    <ol>
+      <li><strong>Кеч баштоо.</strong> 11-класста гана даярданууну баштоо — эң чоң ката. SATга 1–2 жыл даярдануу керек.</li>
+      <li><strong>Бир гана университетке тапшыруу.</strong> 10–20 университетке тапшыруу керек — кирүү мүмкүнчүлүгү жогору болот.</li>
+      <li><strong>Эссени кеч жазуу.</strong> Эссеге 2–3 ай убакыт керек. Сентябрда баштоо керек.</li>
+      <li><strong>Финансылык жардамды унутуу.</strong> CSS Profileди өз убактысында тапшыруу керек.</li>
+      <li><strong>SATны бир жолу тапшырып коюу.</strong> Жылына 7 жолу тапшырса болот — эң жакшы жыйынтыкты тандоо мүмкүн.</li>
+      <li><strong>Иш-чараларды унутуу.</strong> Университеттер жакшы баалардан тышкары, баланын иш-чараларын да баалайт (спорт, волонтерлик, олимпиадалар).</li>
+      <li><strong>Ата-эненин катышпашы.</strong> Балага моралдык жана уюштуруучулук жактан колдоо керек.</li>
+    </ol>
+  </section>
+
+  <!-- ===== 12. FAQ ===== -->
+  <section class="chapter" id="ch-12">
+    <div class="ch-head"><div class="ch-num-bg">12</div>
+      <div class="ch-kicker">12-бөлүк</div>
+      <h1>Ата-энелердин суроолору (FAQ)</h1>
+      <div class="ch-divider"><span>◆ ◆ ◆</span></div>
+    </div>
+
+    <div class="faq-item">
+      <div class="q">1. Балам англис тилин жакшы билбесе, кире алабы?</div>
+      <p>Жок, англис тили — негизги талап. SAT, IELTS/TOEFL жана эссе — баары англисче. Ошондуктан англис тилине 9-класстан баштап өзгөчө көңүл буруу керек.</p>
+    </div>
+
+    <div class="faq-item">
+      <div class="q">2. SAT милдетпи?</div>
+      <p>Көптөгөн университеттерде test-optional, бирок топ университеттерде жакшы балл артыкчылык берет. SATга даярданууну сунуштайбыз.</p>
+    </div>
+
+    <div class="faq-item">
+      <div class="q">3. Кыргызстандан түз тапшырса болобу?</div>
+      <p>Ооба. Common App аркылуу дүйнөнүн кайсы жеринен болсо да тапшырса болот. Мектеп транскриптти жана сунуш каттарды жиберет.</p>
+    </div>
+
+    <div class="faq-item">
+      <div class="q">4. Стипендия ала алабызбы?</div>
+      <p>Ооба, эгер үй-бүлөнүн кирешеси төмөн болсо. CSS Profile аркылуу финансылык жардам суралат. Need-blind университеттерде жардам толук берилет.</p>
+    </div>
+
+    <div class="faq-item">
+      <div class="q">5. Баламга кандай жардам бере алам?</div>
+      <p>Моралдык колдоо, уюштуруучулук (дедлайндарды көзөмөлдөө), финансылык пландаштыруу жана баланын кызыкчылыгын колдоо.</p>
+    </div>
+
+    <div class="faq-item">
+      <div class="q">6. Канча убакыт даярдануу керек?</div>
+      <p>Эң жакшысы — 9-класстан баштап. 1–2 жылдык даярдык менен жакшы жыйынтыкка жетүү мүмкүн.</p>
+    </div>
+
+    <div class="faq-item">
+      <div class="q">7. Виза берилбей калышы мүмкүнбү?</div>
+      <p>Эгер бала даяр болсо жана документтер туура болсо — виза берилет. Собеседованиеге даярдануу керек.</p>
+    </div>
+  </section>
+
+  <!-- ===== 13. ГЛОССАРИЙ ===== -->
+  <section class="chapter" id="ch-13">
+    <div class="ch-head"><div class="ch-num-bg">13</div>
+      <div class="ch-kicker">13-бөлүк</div>
+      <h1>Глоссарий</h1>
+      <div class="ch-divider"><span>◆ ◆ ◆</span></div>
+    </div>
+    <p>Англисче терминдердин кыргызча түшүндүрмөсү:</p>
+    <table>
+      <tr><th>Термин</th><th>Түшүндүрмөсү</th></tr>
+      <tr><td><strong>SAT</strong></td><td>АКШ университеттерине кирүү сынагы (400–1600 балл)</td></tr>
+      <tr><td><strong>ACT</strong></td><td>SATга окшош сынак (1–36 балл)</td></tr>
+      <tr><td><strong>IELTS</strong></td><td>Англис тили сынагы (0–9 балл)</td></tr>
+      <tr><td><strong>TOEFL</strong></td><td>Англис тили сынагы (жаңы шкала: 1–6)</td></tr>
+      <tr><td><strong>GPA</strong></td><td>Баалардын орточо баллы (4.0 шкаласы)</td></tr>
+      <tr><td><strong>Common App</strong></td><td>Арыз берүү платформасы</td></tr>
+      <tr><td><strong>Early Action (EA)</strong></td><td>Эрте арыз, милдеттенме жок (1-ноябрь)</td></tr>
+      <tr><td><strong>Early Decision (ED)</strong></td><td>Эрте арыз, милдеттенме бар (1-ноябрь)</td></tr>
+      <tr><td><strong>Regular Decision (RD)</strong></td><td>Кадимки арыз (1-январь)</td></tr>
+      <tr><td><strong>Rolling</strong></td><td>Каалаган убакта арыз берүү</td></tr>
+      <tr><td><strong>Essay</strong></td><td>Эссе — баланын өзү жазган текст</td></tr>
+      <tr><td><strong>Personal Statement</strong></td><td>Жеке баян (650 сөздөн ашпаган)</td></tr>
+      <tr><td><strong>Recommendation</strong></td><td>Сунуш кат (мугалимдерден)</td></tr>
+      <tr><td><strong>Transcript</strong></td><td>Баалардын расмий тизмеси</td></tr>
+      <tr><td><strong>Financial Aid</strong></td><td>Финансылык жардам</td></tr>
+      <tr><td><strong>CSS Profile</strong></td><td>Финансылык жардам анкетасы</td></tr>
+      <tr><td><strong>Need-blind</strong></td><td>Финансылык абалга карабастан кабыл алуу</td></tr>
+      <tr><td><strong>Test-optional</strong></td><td>SAT/ACT милдеттүү эмес</td></tr>
+      <tr><td><strong>I-20</strong></td><td>Виза үчүн университеттен берилген форма</td></tr>
+      <tr><td><strong>F-1</strong></td><td>Студенттик виза</td></tr>
+      <tr><td><strong>SEVIS</strong></td><td>Студенттерди каттоо системасы</td></tr>
+      <tr><td><strong>DS-160</strong></td><td>Виза анкетасы</td></tr>
+      <tr><td><strong>Deadline</strong></td><td>Мөөнөт, акыркы күн</td></tr>
+      <tr><td><strong>Acceptance Rate</strong></td><td>Кабыл алуу пайызы</td></tr>
+      <tr><td><strong>Yield Rate</strong></td><td>Кабыл алынгандардын барыш пайызы</td></tr>
+    </table>
+  </section>
+
+  <!-- ===== 14. КОРУТУНДУ ===== -->
+  <section class="chapter" id="ch-14">
+    <div class="ch-head"><div class="ch-num-bg">14</div>
+      <div class="ch-kicker">14-бөлүк</div>
+      <h1>Корутунду</h1>
+      <div class="ch-divider"><span>◆ ◆ ◆</span></div>
+    </div>
+    <p>Урматтуу ата-эне!</p>
+    <p>Балаңыздын АКШнын топ университетине кириши — чоң максат, бирок ал мүмкүн. Эң негизгиси — <strong>эрте баштоо, туура стратегия жана ата-эненин колдоосу</strong>.</p>
+    <p>Бул китепче сизге жолдомо болду деп ишенебиз. Эгер суроолоруңуз болсо, мектептин кеңешчисине кайрылыңыз.</p>
+    <div class="conclusion-box">
+      <h2>Ийгилик!</h2>
+      <p>Балаңыздын келечеги — сиздин колдооңуз менен!</p>
+    </div>
+    <p class="footer-note">Бул китепче мектептин ата-энелери үчүн даярдалган. Маалыматтар 2026-жылдын абалына жараша. Университеттердин талаптары өзгөрүп турушу мүмкүн — ар бир университеттин расмий сайтынан так маалыматты текшерип туруңуз.</p>
+  </section>
+
+  <!-- НАВИГАЦИЯ -->
+  <nav class="chapter-nav">
+    <button id="prevBtn" onclick="prevChapter()">
+      <span class="nav-label">← Мурунку бөлүк</span>
+      <span class="nav-title" id="prevTitle"></span>
+    </button>
+    <button id="nextBtn" class="next" onclick="nextChapter()">
+      <span class="nav-label">Кийинки бөлүк →</span>
+      <span class="nav-title" id="nextTitle"></span>
+    </button>
+  </nav>
+
+</main>
+
+<script>
+  const chapters = [
+    { id: 'ch-cover', num: '', title: 'Мукаба' },
+    { id: 'ch-1', num: '1', title: 'Киришүү' },
+    { id: 'ch-2', num: '2', title: 'АКШнын университеттеринин системасы' },
+    { id: 'ch-3', num: '3', title: 'Арыз берүүнүн жалпы схемасы' },
+    { id: 'ch-4', num: '4', title: 'SAT жана ACT — негизги сынактар' },
+    { id: 'ch-5', num: '5', title: 'IELTS жана TOEFL — англис тилинин сынактары' },
+    { id: 'ch-6', num: '6', title: 'Арыз берүү мөөнөттөрү: Early жана Regular' },
+    { id: 'ch-7', num: '7', title: 'Common App жана эсселер' },
+    { id: 'ch-8', num: '8', title: 'Финансылык жардам жана стипендиялар' },
+    { id: 'ch-9', num: '9', title: 'Виза (F-1) жана АКШга баруу' },
+    { id: 'ch-10', num: '10', title: '9–11-класс үчүн жылдык план' },
+    { id: 'ch-11', num: '11', title: 'Көп кездешкен каталар' },
+    { id: 'ch-12', num: '12', title: 'Ата-энелердин суроолору (FAQ)' },
+    { id: 'ch-13', num: '13', title: 'Глоссарий' },
+    { id: 'ch-14', num: '14', title: 'Корутунду' }
+  ];
+
+  let current = 0;
+
+  // Калтакты куруу
+  const sbList = document.getElementById('sbList');
+  chapters.forEach((ch, i) => {
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = '#' + ch.id;
+    a.innerHTML = '<span class="num">' + (ch.num || '★') + '</span><span>' + ch.title + '</span>';
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      showChapter(i);
+      closeSidebar();
+    });
+    li.appendChild(a);
+    sbList.appendChild(li);
+  });
+
+  function showChapter(i) {
+    current = Math.max(0, Math.min(i, chapters.length - 1));
+    chapters.forEach((ch, idx) => {
+      document.getElementById(ch.id).classList.toggle('active', idx === current);
+    });
+    // Калтактагы активдүү бөлүк
+    sbList.querySelectorAll('a').forEach((a, idx) => {
+      a.classList.toggle('active', idx === current);
+    });
+    // Навигация
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === chapters.length - 1;
+    document.getElementById('prevTitle').textContent = current > 0 ? chapters[current - 1].title : '';
+    document.getElementById('nextTitle').textContent = current < chapters.length - 1 ? chapters[current + 1].title : '';
+    // Прогресс
+    document.getElementById('progressBar').style.width = ((current + 1) / chapters.length * 100) + '%';
+    // URL хэш
+    history.replaceState(null, '', '#' + chapters[current].id);
+    // Жогорку жакка
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function prevChapter() { showChapter(current - 1); }
+  function nextChapter() { showChapter(current + 1); }
+
+  // Баскычтар менен башкаруу
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') nextChapter();
+    if (e.key === 'ArrowLeft') prevChapter();
+  });
+
+  // Мобилдик меню
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('overlay');
+  function closeSidebar() { sidebar.classList.remove('open'); overlay.classList.remove('show'); }
+  document.getElementById('burger').addEventListener('click', () => {
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('show', sidebar.classList.contains('open'));
+  });
+  overlay.addEventListener('click', closeSidebar);
+
+  // Хэшти окуу
+  const hashIdx = chapters.findIndex(ch => '#' + ch.id === location.hash);
+  showChapter(hashIdx >= 0 ? hashIdx : 0);
+</script>
+
+</body>
+</html>
